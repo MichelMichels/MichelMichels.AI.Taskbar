@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MichelMichels.AI.Taskbar/MichelMichels.AI.Taskbar.csproj" />
+    <Project Path="src/MichelMichels.AI.Taskbar.Tap/MichelMichels.AI.Taskbar.Tap.vcxproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RootNamespace>MichelMichels.AI.Taskbar</RootNamespace>
+    <AssemblyName>MichelMichels.AI.Taskbar</AssemblyName>
+    <Product>Taskbar</Product>
+    <Description>A multipurpose Windows taskbar app. First feature: an experimental translucent taskbar.</Description>
+    <Authors>Michel Michels</Authors>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\Taskbar.ico</ApplicationIcon>
+    <!-- Built by the native vcxproj (see build-native.ps1 or the release workflow). -->
+    <TapDllPath>$(MSBuildProjectDirectory)\..\..\artifacts\native\x64\MichelMichels.AI.Taskbar.Tap.dll</TapDllPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+
+  <!-- The native tap DLL must sit next to the exe: the app injects it into explorer.exe by path. -->
+  <ItemGroup Condition="Exists('$(TapDllPath)')">
+    <None Include="$(TapDllPath)" Link="MichelMichels.AI.Taskbar.Tap.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="WarnMissingTap" BeforeTargets="Build" Condition="!Exists('$(TapDllPath)')">
+    <Warning Text="Native tap DLL not found at $(TapDllPath). Run build-native.ps1 first; the translucent taskbar feature needs it." />
+  </Target>
+
+</Project>
